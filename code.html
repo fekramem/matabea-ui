@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>مطابع - تتبع طلباتك</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        @layer base {
+          html {
+            font-family: 'Tajawal', sans-serif;
+          }
+        }
+      </style>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-dark": "#4E2111",
+                        "primary-light": "#FFD93F",
+                        "accent": "#FFF5C0",
+                        "background-light": "#FFF9E5",
+                        "text-dark": "#3B1B0E",
+                        "neutral-gray": "#EDECEC",
+                    },
+                    borderRadius: {
+                        'DEFAULT': '20px',
+                        'lg': '20px',
+                        'xl': '20px',
+                        'full': '9999px'
+                    },
+                    boxShadow: {
+                        'subtle-brown': '0 4px 12px 0 rgba(59, 27, 14, 0.08)',
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="w-full bg-background-light/80 backdrop-blur-sm sticky top-0 z-10">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex h-20 items-center justify-between border-b border-solid border-neutral-gray">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary-dark">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_330)">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</g>
+<defs>
+<clippath id="clip0_6_330">
+<rect fill="white" height="48" width="48"></rect>
+</clippath>
+</defs>
+</svg>
+</div>
+<h1 class="text-primary-dark text-2xl font-bold leading-tight">مطابع</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-text-dark text-base font-medium leading-normal hover:text-primary-dark transition-colors" href="#">لوحة التحكم</a>
+<a class="text-primary-dark text-base font-bold leading-normal border-b-2 border-primary-dark pb-1" href="#">طلباتي</a>
+<a class="text-text-dark text-base font-medium leading-normal hover:text-primary-dark transition-colors" href="#">ملفي الشخصي</a>
+<a class="text-text-dark text-base font-medium leading-normal hover:text-primary-dark transition-colors" href="#">المساعدة</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden sm:flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-6 bg-primary-dark text-white text-sm font-bold leading-normal tracking-wide hover:bg-opacity-90 transition-colors">
+<span class="truncate">تسجيل الخروج</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 border-2 border-primary-light" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBI7EAFc42T-cMyE1_QHygsA9q8-UTBaDxZkwsvAm-miNWDyFD9mtyO1qmx90Ok6HeRsPAG4qL1czLmQropFgi0Mp3JeUaGEnZErpEhXh4cIjurW3eTmqBSqdQLyH79GOKIQGuAU9wZ6TCKhau5Yqyu4WrgfXVbusNXt8w7pQuSqCsUCpdNTx2YgbnPI5Hxzn9R13COkRjJLT5oILBQmCMSOu890LWwPoGxgz4f9Kwxp0ah2dQF94IsMoSF7H3Uy0iE594i0gdUlI40");'></div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<div class="flex flex-col gap-8">
+<!-- Page Heading and Search -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<h2 class="text-primary-dark text-4xl font-black leading-tight tracking-tight">تتبع طلباتك</h2>
+<div class="flex-grow max-w-lg">
+<label class="flex flex-col min-w-40 h-14 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-full h-full">
+<div class="text-text-dark/60 flex bg-white items-center justify-center pl-4 rounded-r-full border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-full text-text-dark focus:outline-0 focus:ring-2 focus:ring-primary-light border-none bg-white h-full placeholder:text-text-dark/60 px-4 rounded-r-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="ابحث عن طريق رقم الطلب" value=""/>
+</div>
+</label>
+</div>
+</div>
+<!-- Chips for Filtering -->
+<div class="flex gap-3 overflow-x-auto pb-2">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary-dark px-5 text-white">
+<p class="text-sm font-bold leading-normal">الكل</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white px-5 hover:bg-accent transition-colors">
+<p class="text-text-dark text-sm font-medium leading-normal">قيد التنفيذ</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white px-5 hover:bg-accent transition-colors">
+<p class="text-text-dark text-sm font-medium leading-normal">تم الشحن</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white px-5 hover:bg-accent transition-colors">
+<p class="text-text-dark text-sm font-medium leading-normal">تم التوصيل</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white px-5 hover:bg-accent transition-colors">
+<p class="text-text-dark text-sm font-medium leading-normal">ملغي</p>
+</button>
+</div>
+<!-- Order Cards -->
+<div class="grid grid-cols-1 gap-8">
+<!-- Order Card 1 -->
+<div class="flex flex-col gap-4 rounded-xl shadow-subtle-brown bg-white p-6">
+<div class="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-gray pb-4">
+<div class="flex flex-col">
+<p class="text-text-dark/70 text-sm font-normal leading-normal">طلب رقم #10254</p>
+<p class="text-text-dark text-xl font-bold leading-tight">مطبعة مسقط الحديثة</p>
+</div>
+<div class="flex items-center gap-2 rounded-full bg-primary-light/50 px-4 py-1.5">
+<span class="material-symbols-outlined text-primary-dark text-xl">pending</span>
+<p class="text-primary-dark font-bold text-sm">قيد التنفيذ</p>
+</div>
+</div>
+<div class="flex items-center gap-4 py-2">
+<div class="w-20 h-20 rounded-lg bg-center bg-no-repeat bg-cover flex-shrink-0" data-alt="Product image of business cards" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAFS2iyGRT5OK4h8AIPhNyKOwZNU0Nc4y5n5yoYxFLHV6Jy0JcOSL2kTGMshvAvL7V_lgBb1G6VC7OfFkeLKnuxHJCMW4XAeawSCViIzFjuQ8KQJwQBchFl9s4IF9i79xSOMzWpb3u6SuCELfW2grrEP89J5sxwfVVTJXfZJID9PyyQKQCUnybpzdjLg6SqBvMUW4xWZqq7zDTEEHmNcDXV8N2nyT_2EGAXk9mPSRBMfrpbDdTlukpzcgqPljtWhHOFa0-UHPkqA9gS");'></div>
+<div class="flex-grow">
+<p class="text-text-dark font-bold">بطاقات عمل فاخرة</p>
+<p class="text-text-dark/70 text-sm">الكمية: 500 | الورق: 350gsm</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-4">
+<div class="flex flex-col gap-1">
+<p class="text-text-dark/70 text-base font-normal leading-normal">تاريخ الطلب: ١٥ أغسطس ٢٠٢٤</p>
+<p class="text-text-dark text-lg font-bold leading-normal">الإجمالي: 55.000 ر.ع.</p>
+</div>
+<button class="flex min-w-[120px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-11 px-6 bg-primary-dark text-white text-sm font-bold leading-normal hover:bg-opacity-90 transition-colors">
+<span class="truncate">عرض التفاصيل</span>
+</button>
+</div>
+</div>
+<!-- Order Card 2 -->
+<div class="flex flex-col gap-4 rounded-xl shadow-subtle-brown bg-white p-6">
+<div class="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-gray pb-4">
+<div class="flex flex-col">
+<p class="text-text-dark/70 text-sm font-normal leading-normal">طلب رقم #10251</p>
+<p class="text-text-dark text-xl font-bold leading-tight">مطابع النور</p>
+</div>
+<div class="flex items-center gap-2 rounded-full bg-accent px-4 py-1.5">
+<span class="material-symbols-outlined text-primary-dark text-xl">local_shipping</span>
+<p class="text-primary-dark font-bold text-sm">عند شركة الشحن او في الطريق اليك</p>
+</div>
+</div>
+<div class="flex items-center gap-4 py-2">
+<div class="w-20 h-20 rounded-lg bg-center bg-no-repeat bg-cover flex-shrink-0" data-alt="Product image of packaging boxes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAOgyWyfKJQLq2rc9E4N2QiBdxXzirzW0OUFLX_isOb2NpGaIR9ilMqZuq5oBE6hViqohRcp5HO3iLfRdXte5ramV9fXasWUM9oeeCfnUSl6TgW3IjhJ8w5Jpb6uzurFzPogiOZVD358dSYFRHCGezYzUGIWY-3U0Ov6SVKg5D1B-MctfE-jumGOaY95ycdCJ7RPQqZjwuRQz17bddcZ7E3rVO1pm-fspZJa9RfNAgluek3--XlAwG938n2mK56RbcsscqvWkhog9x7");'></div>
+<div class="flex-grow">
+<p class="text-text-dark font-bold">صناديق تغليف مخصصة</p>
+<p class="text-text-dark/70 text-sm">الكمية: 100 | الحجم: متوسط</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-4">
+<div class="flex flex-col gap-1">
+<p class="text-text-dark/70 text-base font-normal leading-normal">تاريخ الطلب: ١٢ أغسطس ٢٠٢٤</p>
+<p class="text-text-dark text-lg font-bold leading-normal">الإجمالي: 120.000 ر.ع.</p>
+</div>
+<button class="flex min-w-[120px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-11 px-6 bg-primary-dark text-white text-sm font-bold leading-normal hover:bg-opacity-90 transition-colors">
+<span class="truncate">عرض التفاصيل</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-accent/50 mt-16">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="flex flex-col md:flex-row items-center justify-between gap-6">
+<p class="text-text-dark/80 text-sm">© ٢٠٢٤ مطابع. جميع الحقوق محفوظة.</p>
+<div class="flex items-center gap-6">
+<a class="text-text-dark text-sm font-medium hover:text-primary-dark" href="#">شروط الخدمة</a>
+<a class="text-text-dark text-sm font-medium hover:text-primary-dark" href="#">سياسة الخصوصية</a>
+<a class="text-text-dark text-sm font-medium hover:text-primary-dark" href="#">مركز المساعدة</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
